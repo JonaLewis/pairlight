@@ -48,7 +48,7 @@ export async function addReference(userId: string, input: ReferenceInput) {
   if (active.length >= 2) throw conflict("you already have two references; remove one first");
   await assertUsableReference(userId, speakerId, input.email);
   await sql`insert into speaker_references (speaker_id, name, email, relationship, company, context)
-            values (${speakerId}, ${input.name}, ${input.email}, ${input.relationship}, ${input.company}, ${input.context})`;
+            values (${speakerId}, ${input.name}, ${input.email.toLowerCase()}, ${input.relationship}, ${input.company}, ${input.context})`;
   return speakerDetail(speakerId);
 }
 
@@ -72,7 +72,7 @@ export async function replaceReference(userId: string, referenceId: string, inpu
   await assertUsableReference(userId, speakerId, input.email, referenceId);
   const [n] = await sql<{ id: string }[]>`
     insert into speaker_references (speaker_id, name, email, relationship, company, context)
-    values (${speakerId}, ${input.name}, ${input.email}, ${input.relationship}, ${input.company}, ${input.context})
+    values (${speakerId}, ${input.name}, ${input.email.toLowerCase()}, ${input.relationship}, ${input.company}, ${input.context})
     returning id`;
   await sql`update speaker_references set status = 'replaced' where id = ${referenceId}`;
   await inviteReference(n.id);
@@ -80,7 +80,8 @@ export async function replaceReference(userId: string, referenceId: string, inpu
   return speakerDetail(speakerId);
 }
 
-async function assertUsableReference(userId: string, speakerId: string, email: string, replacing?: string) {
+async function assertUsableReference(userId: string, speakerId: string, rawEmail: string, replacing?: string) {
+  const email = rawEmail.toLowerCase();
   const p = await getProfile(userId);
   const [priv] = await sql<{ contact_email: string | null }[]>`select contact_email from speaker_private where speaker_id = ${speakerId}`;
   const own = [p.email, priv?.contact_email].filter(Boolean).map((e) => e!.toLowerCase());

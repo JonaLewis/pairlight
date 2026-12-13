@@ -160,7 +160,7 @@ function toCard(
     topics,
     formats,
     price_from_cents: formats.length ? Math.min(...formats.map((f) => f.price_cents)) : null,
-    featured_video: videos[0] ?? null,
+    featured_video: (videos[0] as VideoRow | undefined) ?? null,
     next_available: nextAvailable(s),
     lead_time_days: s.lead_time_days,
   };
