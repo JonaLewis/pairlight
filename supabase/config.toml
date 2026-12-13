@@ -1,0 +1,21 @@
+# Local Supabase stack for `supabase db start` (CI migrations-check) and `supabase start` (local dev).
+project_id = "pairlight"
+
+[api]
+port = 54321
+schemas = ["public"]
+
+[db]
+port = 54322
+major_version = 17
+
+[studio]
+enabled = false
+
+[auth]
+site_url = "http://localhost:8081"
+additional_redirect_urls = ["http://localhost:8081/**"]
+
+[auth.email]
+enable_signup = true
+enable_confirmations = false

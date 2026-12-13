@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "Pairlight",
+    "slug": "pairlight",
+    "version": "0.1.0",
+    "scheme": "pairlight",
+    "orientation": "default",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0B0D10",
+    "web": {
+      "output": "single",
+      "bundler": "metro",
+      "name": "Pairlight",
+      "shortName": "Pairlight",
+      "themeColor": "#0B0D10",
+      "backgroundColor": "#0B0D10",
+      "favicon": "./assets/favicon.png"
+    },
+    "ios": { "bundleIdentifier": "com.pairlight.app", "supportsTablet": true },
+    "android": { "package": "com.pairlight.app" },
+    "plugins": ["expo-router", "expo-font"],
+    "experiments": { "typedRoutes": false }
+  }
+}

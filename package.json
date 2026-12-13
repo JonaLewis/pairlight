@@ -1,0 +1,15 @@
+{
+  "name": "pairlight",
+  "private": true,
+  "packageManager": "pnpm@9.12.3",
+  "scripts": {
+    "api:dev": "pnpm --filter api dev",
+    "api:test": "pnpm --filter api test:db && pnpm --filter api test",
+    "web:dev": "pnpm --filter web start",
+    "typecheck": "pnpm -r typecheck",
+    "db:push": "supabase db push"
+  },
+  "devDependencies": {
+    "railway": "^3.16.0"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "api",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch --env-file-if-exists=.env src/index.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit -p tsconfig.test.json",
+    "test:db": "./scripts/test-db.sh",
+    "test": "DATABASE_URL=postgres://postgres:test@localhost:54329/postgres SUPABASE_URL=http://localhost:54321 EMAIL=off JOBS=off APP_URL=http://localhost:8081 node --import tsx --test --test-concurrency=1 test/*.test.ts"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.20.0",
+    "@hono/node-server": "^2.1.6",
+    "@sentry/node": "^11.11.0",
+    "hono": "^4.13.17",
+    "jose": "^6.2.15",
+    "postgres": "^4.1.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "tsx": "^4.23.15",
+    "typescript": "~6.0.3"
+  }
+}
