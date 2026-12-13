@@ -1,0 +1,19 @@
+node_modules/
+dist/
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+# Expo
+.expo/
+apps/web/ios/
+apps/web/android/
+apps/web/dist/
+*.p8
+*.p12
+*.mobileprovision
+*.ipa
+# Supabase local
+supabase/.branches/
+supabase/.temp/
